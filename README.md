@@ -18,4 +18,5 @@ npm run dev               # http://localhost:3000, com a API ligada
 Variáveis do projeto:
 
 - `API_URL`: endereço público da API. Obrigatória; o build falha sem ela.
+- `NEXT_PUBLIC_GOOGLE_CLIENT_ID`: ID do cliente do Google, o mesmo `GOOGLE_CLIENT_ID` da API. Sem ele ninguém entra.
 - `WEB_URL`: endereço público deste site, usado no evento de calendário.

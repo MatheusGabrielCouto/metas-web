@@ -1,6 +1,7 @@
 import { Scene } from "@/components/scene";
 import { YEAR } from "@/lib/config";
 import { DevLogin } from "./dev-login";
+import { GoogleButton } from "./google-button";
 
 const ERRORS: Record<string, string> = {
   config: "O login com Google ainda não foi configurado.",
@@ -9,7 +10,8 @@ const ERRORS: Record<string, string> = {
 const COLUMN = "mx-auto w-full max-w-[68rem] px-6";
 
 export default async function Enter({ searchParams }: { searchParams: Promise<{ erro?: string }> }) {
-  const { erro } = await searchParams;
+  const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID?.trim();
+  const erro = clientId ? (await searchParams).erro : "config";
   return (
     <main className="flex min-h-dvh flex-col bg-night">
       <div className="bg-deep">
@@ -22,10 +24,7 @@ export default async function Enter({ searchParams }: { searchParams: Promise<{ 
           </p>
           {erro && <p role="alert" className="font-semibold text-ember">{ERRORS[erro] ?? ERRORS.login}</p>}
           <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
-            {/* Navegação completa: esta rota redireciona para o Google. */}
-            <a href="/api/auth/google" className="inline-flex min-h-13 items-center rounded-md bg-ember px-7 text-xl font-semibold text-deep shadow-[inset_0_-3px_0_#c9552a,0_0.75rem_1.25rem_-0.5rem_rgb(3_8_25/0.8)] transition duration-200 hover:bg-[#ff9469] active:translate-y-0.5">
-              Entrar com Google
-            </a>
+            {clientId && <GoogleButton clientId={clientId} />}
             {process.env.NODE_ENV === "development" && <DevLogin />}
           </div>
         </div>
