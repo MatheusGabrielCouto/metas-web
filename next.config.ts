@@ -1,9 +1,25 @@
 import type { NextConfig } from "next";
 
-if (process.env.VERCEL && !process.env.API_URL) {
-  throw new Error("Defina API_URL na Vercel com o endereço da API antes de publicar.");
+/** Aceita o endereço colado com o nome da variável, com aspas ou sem https://. */
+function readApiUrl() {
+  const value = (process.env.API_URL ?? "")
+    .trim()
+    .replace(/^API_URL\s*=\s*/, "")
+    .replace(/^["']|["']$/g, "")
+    .replace(/\/+$/, "");
+  if (!value) {
+    if (process.env.VERCEL) {
+      throw new Error("Defina API_URL na Vercel com o endereço da API antes de publicar.");
+    }
+    return "http://localhost:3333";
+  }
+  const url = /^https?:\/\//.test(value) ? value : `https://${value}`;
+  if (!URL.canParse(url)) {
+    throw new Error("API_URL não é um endereço válido. Exemplo: https://api.exemplo.com");
+  }
+  return url;
 }
-const apiUrl = (process.env.API_URL ?? "http://localhost:3333").replace(/\/$/, "");
+const apiUrl = readApiUrl();
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
