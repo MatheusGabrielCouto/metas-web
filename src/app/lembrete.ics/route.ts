@@ -4,8 +4,10 @@ export const dynamic = "force-dynamic";
 
 export function GET() {
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  const site = process.env.WEB_URL ?? (vercel ? `https://${vercel}` : "http://localhost:3000");
-  const url = `${site.replace(/\/$/, "")}/encontro`;
+  const site = process.env.WEB_URL?.trim() || vercel || "http://localhost:3000";
+  // Sem https:// na variável, a agenda não reconhece o link.
+  const origin = /^https?:\/\//.test(site) ? site : `https://${site}`;
+  const url = `${origin.replace(/\/$/, "")}/encontro`;
   // 22h UTC = 19h em Brasília, que não tem horário de verão.
   const lines = [
     "BEGIN:VCALENDAR",
