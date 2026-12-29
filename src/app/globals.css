@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #101b3d;
+  --color-deep: #0b1430;
+  --color-dusk: #1a2852;
+  --color-line: #34447a;
+  --color-mist: #dde3f2;
+  --color-haze: #a9b5d4;
+  --color-paper: #e3e8f2;
+  --color-rule: #c6cfe2;
+  --color-ink: #16213c;
+  --color-ink-soft: #4a587e;
+  --color-ember: #f2794b;
+  --color-ember-deep: #a83c14;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+}
+
+::selection { background: var(--color-ember); color: var(--color-deep); }
+
+html {
+  background: var(--color-deep);
+  color-scheme: dark;
+  scrollbar-color: var(--color-line) var(--color-deep);
+}
+
+body {
+  overflow-x: clip;
+  color: var(--color-mist);
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+}
+
+/* Grão de papel sobre tudo. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: url("/grain.png") 0 0 / 220px;
+}
+
+:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 3px; }
+h1:focus-visible { outline: none; }
+button, a, label { touch-action: manipulation; }
+button:not(:disabled) { cursor: pointer; }
+
+/* Folha: uma segunda, levemente torta, aparece por baixo. */
+.sheet { position: relative; isolation: isolate; color: var(--color-ink); }
+.sheet::before, .sheet::after { content: ""; position: absolute; inset: 0; border-radius: 2px; }
+.sheet::before {
+  z-index: -2; background: #aebad6; rotate: -1.1deg;
+  box-shadow: 0 1.25rem 2rem -0.75rem rgb(3 8 25 / 0.75);
+}
+.sheet::after { z-index: -1; background: linear-gradient(175deg, #edf1f8, var(--color-paper) 45%, #d6deed); }
+
+/* Folha pautada: a linha acompanha a altura do texto. */
+.ruled {
+  line-height: 2rem;
+  background-image: linear-gradient(transparent calc(2rem - 1px), var(--color-rule) calc(2rem - 1px));
+  background-size: 100% 2rem;
+  background-attachment: local;
+}
+
+/* Marcas das dobras da carta. */
+.folded {
+  background-image:
+    linear-gradient(transparent 33.1%, rgb(22 33 60 / 0.1) 33.3%, rgb(255 255 255 / 0.5) 33.5%, transparent 35%),
+    linear-gradient(transparent 66.4%, rgb(22 33 60 / 0.1) 66.6%, rgb(255 255 255 / 0.5) 66.8%, transparent 68.5%);
+}
+
+/* Paisagem de papel recortado. */
+.scene { position: relative; overflow: clip; }
+.scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene-sky { position: absolute; inset: 0; background: linear-gradient(transparent, #1c2d60 60%, #33498c); }
+.scene-dawn {
+  position: absolute; inset: 0;
+  mask-image: linear-gradient(transparent, #000 60%);
+  background: radial-gradient(38rem 15rem at var(--sun) 66%, rgb(242 121 75 / 0.5), rgb(242 121 75 / 0.14) 55%, transparent);
+}
+.scene-sun { position: absolute; left: var(--sun); bottom: 12%; width: 4.5rem; margin-left: -2.25rem; }
+.layer { filter: drop-shadow(0 -5px 7px rgb(4 9 28 / 0.45)); }
+
+/* Envelope. Medidas em em, para mudar de tamanho pela fonte. */
+.envelope { position: relative; width: 19em; height: 12.5em; }
+.envelope > * { position: absolute; }
+.envelope svg { display: block; }
+.envelope-back, .envelope-front { inset: 0; width: 100%; height: 100%; }
+.envelope-back { z-index: 0; border-radius: 0.25em; box-shadow: 0 1.5em 2.2em -0.9em rgb(3 8 25 / 0.85); }
+.envelope-front { z-index: 3; }
+.envelope-flap { inset: 0 0 auto; height: 8.2em; transform-style: preserve-3d; }
+.face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; }
+.face-back { transform: rotateX(180deg); }
+
+.envelope-letter { left: 1.25em; right: 1.25em; top: 0; height: 4.6em; transform-style: preserve-3d; }
+.hinge { position: absolute; inset-inline: 0; height: 100%; transform-style: preserve-3d; }
+.letter-panel { overflow: hidden; background: #e8edf6; }
+.letter-panel p {
+  position: absolute; inset-inline: 1.3em; height: 13.8em; margin: 0; padding-top: 1.15em; overflow: hidden; text-align: left; white-space: pre-line; overflow-wrap: anywhere; color: var(--color-ink);
+}
+.letter-panel span { display: block; font-size: 0.75em; line-height: 1.5333; }
+.letter-panel-back { background: linear-gradient(#d3dbec, #dfe6f3); }
+.letter-panel i { position: absolute; inset: 0; background: #0b1430; }
+
+.envelope-seal { z-index: 6; left: 7.3em; top: 5.7em; width: 4.4em; height: 4.4em; filter: drop-shadow(0 0.22em 0.22em rgb(6 12 35 / 0.55)); }
+.envelope-stamp { z-index: 7; left: 7.6em; top: 5.95em; width: 3.8em; height: 3.8em; }
+.stamp-shadow { position: absolute; inset: 0; border-radius: 50%; background: rgb(4 9 28 / 0.5); filter: blur(0.5em); }
+.envelope-glow {
+  z-index: 5; inset: 0; border-radius: 0.25em;
+  background: radial-gradient(circle at 50% 63%, rgb(255 171 134 / 0.95), rgb(242 121 75 / 0.35) 35%, transparent 68%);
+}
+
+/* Troca de telas como página de livro (src/lib/page-turn.ts). */
+.livro { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+.livro > div, .stf__wrapper { position: relative; width: 100%; height: 100%; }
+.stf__block { position: absolute; inset: 0; }
+.stf__item { display: none; position: absolute; }
+.stf__outerShadow, .stf__innerShadow { position: absolute; left: 0; top: 0; }
+.stf__hardShadow, .stf__hardInnerShadow { display: none; }
+.livro-pagina { overflow: hidden; background: var(--color-deep); }
+.livro > .livro-pagina { position: absolute; inset: 0; }
+/* O verso da folha: papel azul, sem nada escrito. */
+.livro-verso { background: linear-gradient(100deg, #4a5fa3, #33488a 60%, #2a3c78); }
